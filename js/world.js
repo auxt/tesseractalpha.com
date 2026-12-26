@@ -1,7 +1,7 @@
 // The world as a glowing globe, or unrolled into a flat map: headlines, open exchanges, interest rates, prices, growth, size, and who digs and grows what.
-import { $, $$, K, rgb, BY, mk, DAY, clamp, lerp, ease, easeOut, isN, near, wake, sleep, motion, fit, onSize, font, HEAD, glow, pill, money, pct, num, big, day, hhmm, plural, choice, icon, ICON, esc, sparkSVG, openChart, tone, change, moved, getJSON, say, go, address, fitText, since, lastDay } from './core.js?v=efc0d51e';
-import { loadWorld, which, flat, unflat, sun, Drawer, RAD } from './geo.js?v=efc0d51e';
-import { status } from './hours.js?v=efc0d51e';
+import { $, $$, K, rgb, BY, mk, DAY, clamp, lerp, ease, easeOut, isN, near, wake, sleep, motion, fit, onSize, font, HEAD, glow, pill, money, pct, num, big, day, hhmm, plural, choice, icon, ICON, esc, sparkSVG, openChart, tone, change, moved, getJSON, say, go, address, fitText, since, lastDay } from './core.js?v=34e10657';
+import { loadWorld, which, flat, unflat, sun, Drawer, RAD } from './geo.js?v=34e10657';
+import { status } from './hours.js?v=34e10657';
 
 const LAYERS = [
   ['news', 'Headlines', 'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z', 'Where the market news comes from.'], ['open', 'Open now', 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8v4l3 2', 'Fifty stock exchanges, by your clock, with day and night.'],

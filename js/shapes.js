@@ -1,5 +1,5 @@
 // The same days in another shape. Every candle is one mark, and it stays that mark while it flies to its new place.
-import { K, rgb, DAY, clamp, lerp, ease, easeOut, isN, near, motion, fit, font, pill, money, pct, num, day, plural, tone } from './core.js?v=efc0d51e';
+import { K, rgb, DAY, clamp, lerp, ease, easeOut, isN, near, motion, fit, font, pill, money, pct, num, day, plural, tone } from './core.js?v=34e10657';
 
 export const SHAPES = [['chart', 'Chart'], ['calendar', 'Calendar'], ['months', 'Months'], ['pile', 'Pile'], ['falls', 'Falls'], ['years', 'Years']];
 const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], WD = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];

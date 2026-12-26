@@ -10,6 +10,9 @@ h1 { font-size: clamp(32px, 4vw, 48px); } h2 { font-size: 24px; } h3 { font-size
 a { color: inherit; } b, strong { font-weight: 600; }
 button, input, select { font: inherit; color: inherit; } button { background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
 canvas { display: block; width: 100%; } svg.i { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+/* an iPhone's habits: no zoom into a short list or on a double tap, no blown-up text when it is turned, no grey flash over a drawing, no magnifier on a long press */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; } html, a, button, input, select, summary { touch-action: manipulation; }
+canvas, .chart, .pool, .rainbox, .fanbox, .tide, #w-stage { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; } @media (pointer: coarse) { select { font-size: 16px !important; } }
 [hidden] { display: none !important; } .up { color: var(--up); } .dn { color: var(--dn); } .num { font-variant-numeric: tabular-nums; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 :focus { outline: none; } h1:focus-visible { outline: none; } :focus-visible { outline: 2px solid var(--vio); outline-offset: 2px; border-radius: 3px; }
@@ -41,7 +44,7 @@ input[type=range] { appearance: none; height: 30px; background: none; width: 100
 .room { min-height: calc(100dvh - var(--nav)); } .wrap { max-width: 1280px; margin: 0 auto; padding: clamp(24px, 4vw, 48px) var(--pad) 56px; } .lead { font-size: clamp(18px, 1.7vw, 21px); line-height: 1.5; color: var(--soft); max-width: 46em; margin-top: 12px; text-wrap: pretty; } .lead b { color: var(--ink); }
 .src { color: var(--soft); font-size: 14px; margin-top: 14px; max-width: 62em; } .note { color: var(--soft); font-size: 15px; }
 details { border-top: 1px solid var(--line); } details:last-of-type { border-bottom: 1px solid var(--line); } summary { cursor: pointer; padding: 13px 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; } summary::-webkit-details-marker { display: none; } summary::after { content: "+"; font: 400 22px/1 var(--head); color: var(--vio); } details[open] summary::after { content: "−"; } details p { color: var(--soft); padding-bottom: 14px; max-width: 60em; font-size: 15.5px; } .more { margin-top: 36px; }
-.enter { animation: enter .5s cubic-bezier(.2,.8,.2,1) both; } @keyframes enter { from { opacity: 0; transform: translateY(14px); } }
+.enter { animation: enter .5s cubic-bezier(.2,.8,.2,1) both; } @keyframes enter { from { opacity: 0; translate: 0 14px; } }
 footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 14px; } footer .wrap { padding-block: 22px 26px; } footer details { margin-top: 12px; border-bottom: 0 !important; } footer summary { color: var(--ink); justify-content: flex-start; } footer dl { display: grid; grid-template-columns: 170px minmax(0,1fr); gap: 8px 24px; max-width: 70em; padding: 4px 0 10px; } footer dt { color: var(--ink); font-weight: 600; } @media (max-width: 620px) { footer dl { grid-template-columns: minmax(0,1fr); gap: 2px; } footer dd { margin-bottom: 10px; } }
 #toast { position: fixed; left: 50%; bottom: 26px; z-index: 90; transform: translate(-50%, 20px); background: var(--ink); color: #0b0e1c; padding: 10px 16px; font-weight: 600; font-size: 15px; border-radius: 4px; opacity: 0; pointer-events: none; transition: .25s; max-width: calc(100vw - 32px); } #toast.on { opacity: 1; transform: translate(-50%, 0); }
 .spark { fill: none; stroke-width: 1.6; stroke-linejoin: round; } .spark.up { stroke: var(--up); } .spark.dn { stroke: var(--dn); }
@@ -83,6 +86,13 @@ dialog { border: 0; padding: 0; background: none; color: inherit; max-width: non
   #rooms { position: fixed; inset: auto 0 0; z-index: 40; height: calc(58px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: #080a16; border-top: 1px solid var(--line); justify-content: space-around; gap: 0; } #rooms a { flex: 1 1 auto; flex-direction: column; justify-content: center; gap: 2px; padding: 0 2px; font: 500 13px var(--text); } #rooms a svg { display: block; } #glide { bottom: auto; top: -1px; } body { padding-bottom: 58px; } #panel { width: calc(100% - 24px); } #panel[data-m=shape]:not(.mini) { right: 12px; top: 102px; } #panel.mini { width: max-content; } .hud .say { padding-right: 0; } .hud:has(.say) { right: 12px; } #panel .row { flex-wrap: wrap; } .hud { font-size: 13px; }
 }
 @media (min-width: 560px) and (max-width: 900px) { #cbar { flex-wrap: nowrap; } #mkt { flex: 0 1 auto; order: 2; } .px { order: 5; flex: none; } #stage { height: clamp(300px, calc(100svh - 272px), 720px); } }
+/* on a phone the panel of a game or a story stands under the chart, never on it: the chart gives way */
+@media (max-width: 900px) and (min-height: 501px) {
+  #r-charts #stagebox { grid-template-rows: minmax(200px,1fr) auto; min-height: clamp(250px, calc(100svh - 318px), 640px); } #stage { height: auto; }
+  #panel:not(.mini):not([data-m=shape]) { position: static; transform: none; width: auto; max-width: none; padding: 10px 14px; gap: 8px; --cut: 0px; border-bottom: 1px solid var(--line); }
+  #panel[data-m=what] .row { flex-wrap: nowrap; gap: 8px; } #panel[data-m=what] .seg button { padding: 0 8px; font-size: 14.5px; } #panel[data-m=what] #wi-sum { width: 76px !important; } #wi-out { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); gap: 5px 14px; } #wi-out b { font-size: 19px; line-height: 1.2; } #wi-out small, #panel[data-m=what] .note { font-size: 13px; line-height: 1.3; }
+}
+@media (min-width: 560px) and (max-width: 900px) and (min-height: 501px) { #r-charts #stagebox { min-height: clamp(300px, calc(100svh - 272px), 720px); } }
 /* a phone held sideways: the rooms move to the top, and the chart gets nearly the whole screen */
 @media (orientation: landscape) and (max-height: 500px) and (max-width: 1000px) {
   :root { --nav: 44px; } body { padding-bottom: 0; } #nav { gap: 2px; } #brand { margin-right: 6px; } #brand span { display: none; }

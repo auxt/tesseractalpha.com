@@ -1,5 +1,5 @@
 // Which exchange is open now, by its own hours, lunch breaks and holidays, seen from the clock of whoever looks.
-import { DAY } from './core.js?v=efc0d51e';
+import { DAY } from './core.js?v=34e10657';
 const FM = new Map(); function local(z, t) { let f = FM.get(z); if (!f) FM.set(z, (f = new Intl.DateTimeFormat('en-GB', { timeZone: z, year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }))); const p = Object.fromEntries(f.formatToParts(t).map((q) => [q.type, q.value])); return { d: `${p.year}-${p.month}-${p.day}`, m: p.hour + ':' + p.minute, w: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(p.weekday) }; }
 const hoursOf = (e, l) => { const x = e.x[l.d]; return x === 0 ? null : Array.isArray(x) ? x : e.d.includes(l.w) ? e.h : null; };
 const MEM = new Map(); export function status(e, t = Date.now()) {

@@ -1,7 +1,7 @@
 // Things that can lie on a chart: the week ahead, price levels, moments that looked alike, a flag for "what if", headlines, story pins.
-import { K, rgb, DAY, clamp, lerp, ease, easeOut, isN, near, motion, font, pill, glow, money, pct, num, day, plural, since } from './core.js?v=efc0d51e';
-import { atr } from './ind.js?v=efc0d51e';
-import { days, sigma, K50, K90 } from './risk.js?v=efc0d51e';
+import { K, rgb, DAY, clamp, lerp, ease, easeOut, isN, near, motion, font, pill, glow, money, pct, num, day, plural, since } from './core.js?v=34e10657';
+import { atr } from './ind.js?v=34e10657';
+import { days, sigma, K50, K90 } from './risk.js?v=34e10657';
 
 // ---- how far it may go in seven days
 export class Ahead {
@@ -61,7 +61,8 @@ export class Flag {
     if (this.u === null) { const S = c.S; this.place(Math.max(1, (S.monthly ? c.b : c.b) - (c.b - c.a) * .72)); } const r = this.r; this.v = near(this.v, 1, 5, dt); const x = c.x(this.u), y = c.y(r.p0), up = r.gain >= 0, col = up ? rgb.up : rgb.dn, e = easeOut(this.v);
     const n = r.val.length, f = c.right / Math.max(1, n); void f; g.fillStyle = `rgba(${col},.07)`; const xe = Math.min(c.right, c.x(c.S.n)); g.fillRect(x, c.top - 12, Math.max(0, xe - x) * e, c.bot - c.top + 20); g.strokeStyle = `rgba(${col},.75)`; g.setLineDash([4, 4]); g.lineWidth = 1.2; g.beginPath(); g.moveTo(x, y); g.lineTo(lerp(x, xe, e), y); g.stroke(); g.setLineDash([]);
     if (this.monthly) { let m = null; const B = c.S.lv[c.S.base]; g.fillStyle = K.gold; for (const [i] of r.val) { const d = new Date(B.t[i]).getUTCMonth(); if (d !== m) { m = d; const X = c.x(i + .5); if (X > 0 && X < c.right && X < lerp(x, xe, e)) { g.beginPath(); g.arc(X, c.y(B.c[i]), 2.6, 0, 7); g.fill(); } } } }
-    g.strokeStyle = K.ink; g.lineWidth = 2; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y - 58 * e); g.stroke(); const w = Math.sin(motion.t * 2.4) * 2.5, s = this.monthly ? `$${num(this.sum)} a month from here` : `$${num(this.sum)} in here`; g.font = font(13, 600); const tw = g.measureText(s).width + 18; const left = x + tw > c.right - 4; g.fillStyle = K.ink; g.beginPath(); const D = left ? -1 : 1, yy = y - 58 * e; g.moveTo(x, yy); g.lineTo(x + D * tw, yy + w); g.lineTo(x + D * (tw - 8), yy + 12 + w / 2); g.lineTo(x + D * tw, yy + 24 + w); g.lineTo(x, yy + 24); g.fill(); g.fillStyle = '#070914'; g.textAlign = left ? 'right' : 'left'; g.textBaseline = 'middle'; g.fillText(s, x + D * 7, yy + 12.5 + w * .4); g.fillStyle = K.gold; g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill(); return this.v < .999;
+    const pole = Math.min(58, Math.max(8, y - c.top + 8)) * e;          // a flag near the top hangs from a shorter pole
+    g.strokeStyle = K.ink; g.lineWidth = 2; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y - pole); g.stroke(); const w = Math.sin(motion.t * 2.4) * 2.5, s = this.monthly ? `$${num(this.sum)} a month from here` : `$${num(this.sum)} in here`; g.font = font(13, 600); const tw = g.measureText(s).width + 18; const left = x + tw > c.right - 4; g.fillStyle = K.ink; g.beginPath(); const D = left ? -1 : 1, yy = y - pole; g.moveTo(x, yy); g.lineTo(x + D * tw, yy + w); g.lineTo(x + D * (tw - 8), yy + 12 + w / 2); g.lineTo(x + D * tw, yy + 24 + w); g.lineTo(x, yy + 24); g.fill(); g.fillStyle = '#070914'; g.textAlign = left ? 'right' : 'left'; g.textBaseline = 'middle'; g.fillText(s, x + D * 7, yy + 12.5 + w * .4); g.fillStyle = K.gold; g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill(); return this.v < .999;
   }
   // the flag can be dragged along the price
   near(x, y) { if (this.u === null) return false; const X = this.c.x(this.u), Y = this.c.y(this.r.p0); return Math.abs(x - X) < 16 && y < Y + 16 && y > Y - 74 || (x > X && x < X + 150 && y < Y - 30 && y > Y - 66); }

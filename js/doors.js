@@ -1,7 +1,7 @@
 // Six small windows, one for every room, each drawn from the room's own figures.
-import { K, rgb, BY, mk, DAY, clamp, lerp, ease, easeOut, isN, motion, font, glow, num } from './core.js?v=efc0d51e';
-import { sun, RAD } from './geo.js?v=efc0d51e';
-import { K50, K90 } from './risk.js?v=efc0d51e';
+import { K, rgb, BY, mk, DAY, clamp, lerp, ease, easeOut, isN, motion, font, glow, num } from './core.js?v=34e10657';
+import { sun, RAD } from './geo.js?v=34e10657';
+import { K50, K90 } from './risk.js?v=34e10657';
 
 const TAU = 6.2832, G = Math.sqrt(5) / 2 + .5; const mem = {};
 // candles, a line, a calendar: the same sixty days

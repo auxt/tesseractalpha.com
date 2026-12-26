@@ -1,16 +1,16 @@
 // The chart room: the bar, the tools, the panel at the side, and every way to play with a chart.
-import { $, $$, K, BY, SLUG, mk, DAY, SRC, clamp, isN, esc, icon, ICON, mem, motion, money, change, moved, tone, num, pct, big, day, plural, roll, choice, fit, onSize, wake, say, toast, star, mine, getJSON, font, HEAD, go, lerp, tween, address, sparkSVG, LONGER, since, moment } from './core.js?v=efc0d51e';
-import { Chart } from './chart.js?v=efc0d51e';
-import { STEP, renew } from './bars.js?v=efc0d51e';
-import { follow as listenTo, live, onMended } from './live.js?v=efc0d51e';
-import { LIST, STUDY, TWELVE } from './studies.js?v=efc0d51e';
-import { votes, follow, SIG } from './ind.js?v=efc0d51e';
-import { Pens, TOOLS, COL } from './pens.js?v=efc0d51e';
-import { Shapes, SHAPES } from './shapes.js?v=efc0d51e';
-import { Ahead, Levels, Alike, Flag, Drops, Pins } from './layers.js?v=efc0d51e';
-import { Replay, Guess, Listen, story, luck } from './play.js?v=efc0d51e';
-import { days, sigma, rough, K50, K90 } from './risk.js?v=efc0d51e';
-import { openFind } from './find.js?v=efc0d51e';
+import { $, $$, K, BY, SLUG, mk, DAY, SRC, clamp, isN, esc, icon, ICON, mem, motion, money, change, moved, tone, num, pct, big, day, plural, roll, choice, fit, onSize, wake, say, toast, star, mine, getJSON, font, HEAD, go, lerp, tween, address, sparkSVG, LONGER, since, moment } from './core.js?v=34e10657';
+import { Chart } from './chart.js?v=34e10657';
+import { STEP, renew } from './bars.js?v=34e10657';
+import { follow as listenTo, live, onMended } from './live.js?v=34e10657';
+import { LIST, STUDY, TWELVE } from './studies.js?v=34e10657';
+import { votes, follow, SIG } from './ind.js?v=34e10657';
+import { Pens, TOOLS, COL } from './pens.js?v=34e10657';
+import { Shapes, SHAPES } from './shapes.js?v=34e10657';
+import { Ahead, Levels, Alike, Flag, Drops, Pins } from './layers.js?v=34e10657';
+import { Replay, Guess, Listen, story, luck } from './play.js?v=34e10657';
+import { days, sigma, rough, K50, K90 } from './risk.js?v=34e10657';
+import { openFind } from './find.js?v=34e10657';
 
 const SPANS = [['1d', '1D'], ['1w', '1W'], ['1m', '1M'], ['3m', '3M'], ['ytd', 'YTD'], ['1y', '1Y'], ['5y', '5Y'], ['all', 'All']];
 const KIND = [['candles', 'Candles', 'M7 4v3M7 15v5M5 7h4v8H5zM17 3v4M17 13v5M15 7h4v6h-4z'], ['hollow', 'Hollow candles', 'M7 4v4M7 16v4M5 8h4v8H5zM17 4v3M17 14v4M15 7h4v7h-4zM15 9h4M15 12h4'], ['bars', 'Bars', 'M7 4v16M4 8h3M7 16h3M17 4v14M14 14h3M17 7h3'], ['line', 'Line', 'M3 17l5-6 4 3 8-9'], ['area', 'Area', 'M3 15l5-6 4 3 8-8M3 20h17M3 15v5M20 4v16'], ['base', 'Baseline', 'M3 12h18M4 17l4-9 5 8 6-11'], ['ha', 'Heikin-Ashi, smoothed candles', 'M5 12h4v7H5zM10 9h4v7h-4zM15 5h4v8h-4z']];
@@ -127,9 +127,11 @@ function record(d, c) { const r = R.rec; if (!d.S || !r) return ''; const f = d.
 function play(c) {
   const on = R.mode, ear = c.ear.on; $('#s-play').innerHTML = `<section class="block"><h3>Replay</h3><p>Go back in time and let the days come one by one, as if you did not know what happens. Buy and sell with pretend money.</p><button type="button" class="btn cut${on === 'replay' ? ' on' : ' main'}" data-do="replay">${on === 'replay' ? 'End the replay' : icon(ICON.play, 18) + ' Start in the past'}</button></section><section class="block"><h3>Up or down?</h3><p>A mystery market, 90 days of its past. Which way do the next ten go? ${c.gs.s.n ? `So far: ${c.gs.s.k} right of ${c.gs.s.n}.` : ''}</p><button type="button" class="btn cut${on === 'guess' ? ' on' : ' main'}" data-do="guess">${on === 'guess' ? 'End the game' : icon(ICON.dice, 18) + ' Play'}</button></section><section class="block"><h3>What if?</h3><p>Plant a flag in the past and see what $1,000 there, or a little every month, would be today.</p><button type="button" class="btn cut${on === 'what' ? ' on' : ' main'}" data-do="what">${on === 'what' ? 'Take the flag down' : 'Plant a flag'}</button></section><section class="block"><h3>Listen</h3><p>A higher price is a higher note, from left to right. Everything on the screen in a few seconds.</p><button type="button" class="btn cut${ear ? ' on' : ' main'}" data-do="listen">${ear ? icon(ICON.pause, 18) + ' Stop' : icon(ICON.sound, 18) + ' Play the chart'}</button></section><section class="block"><h3>Surprise me</h3><p>One of ${num(mk.list.length)} charts, picked by the dice.</p><button type="button" class="btn cut" data-do="random">${icon(ICON.dice, 18)} Roll</button></section>`;
 }
+// on a phone these buttons stand far below the chart: what they start up there has to come into view
+const front = (on) => { if (on && innerWidth <= 900) scrollTo({ top: 0, behavior: motion.calm ? 'auto' : 'smooth' }); };
 function clicks(e) {
   const b = e.target.closest('button'); if (!b || b.disabled) return; const c = C(), d = b.dataset; if (d.st) { if (S0.st[d.st]) { delete S0.st[d.st]; R.mute = d.st; R.peek = null; } else S0.st[d.st] = {}; R.charts.forEach(dress); save(); add(c); $(`[data-st=${d.st}]`)?.focus(); say(STUDY[d.st].n + (S0.st[d.st] ? ' on' : ' off')); }
-  else if (d.ex) extra(d.ex); else if (d.mkt) { auto(false); const m = BY[d.mkt]; address('charts-' + m.u_); showMarket(m.i); if (innerWidth <= 900) scrollTo({ top: 0, behavior: motion.calm ? 'auto' : 'smooth' }); } else if (d.do === 'flip') auto(!R.auto); else if (d.do) act(d.do); else if (d.go) go(d.go); else if (d.like !== undefined) { const j = +d.like, z = c.like.data().list[j]; c.like.hot = c.like.hot === j ? -1 : j; if (c.like.hot >= 0) { c.pins.show({ pins: [], from: z.a, to: z.e + 11, good: z.path[10] > 0 }); c.fly(z.a - 20, z.e + 34, 2); } else { c.pins.now = null; c.last(120); } c.poke(); }
+  else if (d.ex) { extra(d.ex); front(S0.tab === 'read' && S0.ex.includes(d.ex)); } else if (d.mkt) { auto(false); const m = BY[d.mkt]; address('charts-' + m.u_); showMarket(m.i); front(true); } else if (d.do === 'flip') auto(!R.auto); else if (d.do) { act(d.do); front(R.mode === d.do || d.do === 'random' || d.do === 'listen' && c.ear.on); } else if (d.go) go(d.go); else if (d.like !== undefined) { const j = +d.like, z = c.like.data().list[j]; c.like.hot = c.like.hot === j ? -1 : j; if (c.like.hot >= 0) { c.pins.show({ pins: [], from: z.a, to: z.e + 11, good: z.path[10] > 0 }); c.fly(z.a - 20, z.e + 34, 2); front(true); } else { c.pins.now = null; c.last(120); } c.poke(); }
 }
 function extra(k, v = !S0.ex.includes(k)) { S0.ex = v ? [...new Set([...S0.ex, k])] : S0.ex.filter((x) => x !== k); const c = C(); R.charts.forEach((x) => { if (k === 'alike') { x.like.v = 0; x.like.hot = -1; } if (k === 'levels') x.lvl.v = 0; if (k === 'ahead' && x.fan) x.fan.v = 0; if (k === 'drops') x.drops.v = 0; extras(x); }); if (v && k !== 'levels') { const w = c.tb - c.ta; if (k === 'alike') c.last(Math.min(w, 90)); else if (k === 'ahead') c.last(Math.min(w, 80)); else if (k === 'drops') c.span('1w'); if (k === 'ahead' || k === 'alike') { c.fly(c.ta + (c.tb - c.ta) * .16, c.tb + (c.tb - c.ta) * .16, 1); } } save(); side(); $(`#sbody [data-ex=${k}]`)?.focus({ preventScroll: true }); }
 function slides(e) { const t = e.target; if (!t.dataset.p) return; const [k, p] = t.dataset.p.split('.'), v = +t.value, d = STUDY[k].p.find((q) => q[0] === p); S0.st[k] = { ...S0.st[k], [p]: v }; R.charts.forEach((c) => c.study(k, true, { [p]: v })); t.style.setProperty('--at', 100 * (v - d[2]) / (d[3] - d[2]) + '%'); t.nextElementSibling.value = num(v, d[5] ? (d[5] < .01 ? 3 : 1) : 0); const c = C(), s = c.st.get(k), B = c.S.lv[c.studyStep()], q = $(`[data-now=${k}]`); if (q && s) q.textContent = STUDY[k].now(c.calc(s), B, B.c.length - 1, s.p, c.m, c.studyStep(), s); c.hk = null; clearTimeout(slides.t); slides.t = setTimeout(save, 300); }
