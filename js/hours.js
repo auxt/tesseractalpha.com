@@ -1,0 +1,7 @@
+// Which exchange is open now, by its own hours, lunch breaks and holidays, seen from the clock of whoever looks.
+import { DAY } from './core.js?v=9a548b5b';
+const FM = new Map(); function local(z, t) { let f = FM.get(z); if (!f) FM.set(z, (f = new Intl.DateTimeFormat('en-GB', { timeZone: z, year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }))); const p = Object.fromEntries(f.formatToParts(t).map((q) => [q.type, q.value])); return { d: `${p.year}-${p.month}-${p.day}`, m: p.hour + ':' + p.minute, w: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(p.weekday) }; }
+const hoursOf = (e, l) => { const x = e.x[l.d]; return x === 0 ? null : Array.isArray(x) ? x : e.d.includes(l.w) ? e.h : null; };
+const MEM = new Map(); export function status(e, t = Date.now()) {
+  const mi = Math.floor(t / 6e4), c = MEM.get(e.k); if (c && c.mi === mi) return c; const l = local(e.z, t), h = hoursOf(e, l), rest = e.b && !Array.isArray(e.x[l.d]) && l.m >= e.b[0] && l.m < e.b[1], open = !!h && l.m >= h[0] && l.m < h[1] && !rest, min = (s) => +s.slice(0, 2) * 60 + +s.slice(3), r = { mi, open, l, h, rest, next: null, end: null }; if (open) r.end = t + (min(h[1]) - min(l.m)) * 6e4; else if (rest) r.next = t + (min(e.b[1]) - min(l.m)) * 6e4; else for (let i = 0; i < 12; i++) { const q = i ? local(e.z, t + i * DAY) : l, z = hoursOf(e, q); if (!z || (!i && l.m >= z[0])) continue; r.next = t + i * DAY + (min(z[0]) - min(l.m)) * 6e4; break; } r.usual = l.d > e.e; MEM.set(e.k, r); return r;
+}

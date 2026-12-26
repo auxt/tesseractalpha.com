@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TesseractAlphaLite</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070914">
+<meta name="description" content="Coins, shares, gold, oil and money, drawn so that anyone can read them. Free, and without an account.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://api.hyperliquid.xyz wss://api.hyperliquid.xyz; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://tesseractalpha.com/">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tesseractalpha.com/">
+<meta property="og:title" content="TesseractAlphaLite">
+<meta property="og:description" content="Coins, shares, gold, oil and money, drawn so that anyone can read them. Free, and without an account.">
+<meta property="og:image" content="https://tesseractalpha.com/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/fonts.css?v=9a548b5b">
+<link rel="stylesheet" href="css/app.css?v=9a548b5b">
+<link rel="stylesheet" href="css/rooms.css?v=9a548b5b">
+</head>
+<body>
+<header id="nav">
+ <a class="vh" href="#charts">Skip to the charts</a>
+ <a id="brand" href="#home" aria-label="TesseractAlphaLite, start page"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M16 2.500l11.700 6.700v13.600L16 29.500 4.300 22.800V9.200z"/><path stroke="#3ae3d2" d="M16 10l5.200 3v6L16 22l-5.200-3v-6z"/><path stroke-opacity=".55" d="M16 2.500V10M27.700 9.200L21.200 13M27.700 22.800L21.200 19M16 29.500V22M4.300 22.800L10.800 19M4.300 9.200L10.800 13"/></svg><span>TesseractAlpha<small>Lite</small></span></a>
+ <nav id="rooms" aria-label="Rooms"></nav>
+ <span class="grow"></span>
+ <button type="button" class="btn cut" id="seek" aria-label="Find or wish: a market, a country, or what you want to see"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 17a6.500 6.500 0 1 0 0-13 6.500 6.500 0 0 0 0 13zM20 20l-4.700-4.700"/></svg><span>Find or wish</span><kbd>/</kbd></button>
+ <button type="button" class="btn cut ico" id="still" aria-pressed="false" aria-label="Pause all motion" title="Pause all motion"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+</header>
+<main id="main">
+<section class="room" id="r-home"></section>
+<section class="room" id="r-charts" hidden>
+ <h1 class="vh" tabindex="-1">Charts</h1>
+ <div id="cbar">
+  <button type="button" class="btn cut ico" id="prev" aria-label="Previous market" title="Previous market"><svg class="i" width="18" height="18" viewBox="0 0 24 24"><path d="M15 5l-8 7 8 7"/></svg></button>
+  <button type="button" class="mkt cut" id="mkt" aria-haspopup="dialog"><span class="vh">Choose a market. Now: </span><b>Bitcoin</b><small>BTC</small><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <button type="button" class="btn cut ico" id="nextm" aria-label="Next market" title="Next market"><svg class="i" width="18" height="18" viewBox="0 0 24 24"><path d="M9 5l8 7-8 7"/></svg></button>
+  <button type="button" class="btn cut ico" id="cstar" aria-pressed="false" aria-label="Star this market"><svg class="i" width="18" height="18" viewBox="0 0 24 24"><path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L12 16.900 6.800 19.700l1-5.900L3.500 9.700l5.900-.8z"/></svg></button>
+  <p class="px"><span id="pxn"></span><small id="pxd"></small><small id="pxt"></small></p>
+  <span class="grow"></span>
+  <button type="button" class="btn cut" id="cwish"><span class="vh">Say what you want to see, for example </span><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6l6 6-6 6M12 18h7"/></svg><span>nvidia vs amd 1y</span></button>
+  <span class="seg" id="lay" role="group" aria-label="How many charts"></span>
+  <button type="button" class="btn cut ico" id="pic" aria-label="A picture of this chart" title="A picture of this chart"><svg class="i" width="18" height="18" viewBox="0 0 24 24"><path d="M4 7h4l1.500-2h5L16 7h4v12H4zM12 16a3.200 3.200 0 1 0 0-6.400 3.200 3.200 0 0 0 0 6.400z"/></svg></button>
+  <button type="button" class="btn cut ico" id="full" aria-label="Full screen" title="Full screen"><svg class="i" width="18" height="18" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+ </div>
+ <div id="ctools">
+  <span class="seg" id="shapes" role="group" aria-label="Shape"></span>
+  <span class="seg" id="kinds" role="group" aria-label="Kind of chart"></span>
+  <label class="sel"><span class="vh">Step of the candles</span><select id="step"></select></label>
+  <button type="button" class="btn cut" id="logb" aria-pressed="false">Log</button>
+  <button type="button" class="btn cut" id="vsb">Compare</button>
+  <span class="row" id="vs"></span>
+ </div>
+ <div id="desk">
+  <div id="rail" role="group" aria-label="Drawing tools"></div>
+  <div id="stagebox"><div id="stage" data-n="1"></div><p id="hint" hidden></p><div id="cpens" hidden></div><div id="panel" class="cut" hidden></div></div>
+  <aside id="side" aria-label="About this chart"><h2 class="vh">About this chart</h2><div id="stabs" role="group" aria-label="Panel"></div><div id="sbody"><div id="s-read"></div><div id="s-list" hidden></div><div id="s-add" hidden></div><div id="s-play" hidden></div></div></aside>
+ </div>
+ <div id="sub"><span class="seg" id="spans" role="group" aria-label="How much time"></span><div id="nav-c"><canvas role="img" aria-label="The whole history with the part on screen marked"></canvas></div></div>
+</section>
+<section class="room" id="r-movers" hidden></section>
+<section class="room" id="r-world" hidden></section>
+<section class="room" id="r-news" hidden></section>
+<section class="room" id="r-weather" hidden></section>
+<section class="room" id="r-underwater" hidden></section>
+</main>
+<footer><div class="wrap wide"><p id="foot">TesseractAlphaLite, a test. Prices are a snapshot of 25 December 2026, and headlines are shortened in our own words. Facts for everyone, not advice for you.</p>
+<details><summary>Where everything comes from</summary><dl>
+<dt>Prices</dt><dd>Coins, shares, funds, gold, oil and currencies: <a href="https://hyperliquid.xyz" target="_blank" rel="noopener noreferrer">Hyperliquid</a>, where they trade as contracts around the clock. Bitcoin before November 2022: <a href="https://bitview.space" target="_blank" rel="noopener noreferrer">Bitview</a>. Euro rates since 1999: <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener noreferrer">European Central Bank</a>. US interest rates: <a href="https://home.treasury.gov" target="_blank" rel="noopener noreferrer">US Treasury</a>. Monthly commodity prices: <a href="https://www.worldbank.org/en/research/commodity-markets" target="_blank" rel="noopener noreferrer">World Bank</a>, CC BY 4.0.</dd>
+<dt>Countries</dt><dd><a href="https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators" target="_blank" rel="noopener noreferrer">World Development Indicators</a>, World Bank, CC BY 4.0. Central bank rates: <a href="https://data.bis.org/topics/CBPOL" target="_blank" rel="noopener noreferrer">Bank for International Settlements</a>, which has no part in this site. Trade: the last CIA World Factbook, public domain. Exchange hours: <a href="https://github.com/gerrymanoim/exchange_calendars" target="_blank" rel="noopener noreferrer">exchange_calendars</a>.</dd>
+<dt>Who digs and grows</dt><dd><a href="https://pubs.usgs.gov/publication/mcs2026" target="_blank" rel="noopener noreferrer">US Geological Survey</a>, <a href="https://www.eia.gov" target="_blank" rel="noopener noreferrer">US Energy Information Administration</a> and <a href="https://www.fao.org/faostat/" target="_blank" rel="noopener noreferrer">FAO</a>, CC BY 4.0.</dd>
+<dt>Holders</dt><dd>Bitcoin: Bitview. Ether: <a href="https://coinmetrics.io/community-network-data/" target="_blank" rel="noopener noreferrer">Coin Metrics</a>, CC BY-NC 4.0. Strategy: its own filing at the SEC.</dd>
+<dt>Map and letters</dt><dd>Borders and cities: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener noreferrer">Natural Earth</a>. Flags: <a href="https://github.com/lipis/flag-icons" target="_blank" rel="noopener noreferrer">flag-icons</a>. Country names: Unicode CLDR. Typefaces: Chakra Petch and Instrument Sans.</dd>
+</dl></details><details><summary>What this site knows about you</summary><p>There is no account, no cookie and nobody counting. GitHub serves the page and Hyperliquid
+the prices, so both see your internet address, as every website does. Stars, drawings and all you type stay in this browser.</p></details></div></footer>
+<dialog id="find" aria-label="Find or wish"><div class="box"><div class="bar"><input class="find" id="fq" type="search" autocomplete="off" spellcheck="false" aria-label="Find a market, a country or a room, or say what you want"><button type="button" class="btn cut" id="fshut">Close</button></div><div id="fgroups" role="group" aria-label="Which markets"></div><ul id="flist"></ul><p id="fhint">Try: gold since 2020 log, tesla rsi, bitcoin falls, coffee years, nvidia story, random</p></div></dialog>
+<dialog id="card" aria-label="A picture of this chart"><div class="box"><img alt="The chart as a picture" width="1200" height="675"><div class="bar"><span>Hold or right-click the picture to keep it.</span><button type="button" class="btn cut" id="cshut">Close</button></div></div></dialog>
+<div id="toast" role="status"></div><p id="live" class="vh" aria-live="polite"></p>
+<script type="module" src="js/app.js?v=9a548b5b"></script>
+</body>
+</html>
