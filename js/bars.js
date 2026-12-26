@@ -1,7 +1,7 @@
 // The prices: files, days, and every coarser or finer step laid on one ruler.
 // The ruler counts the market's own days (or months): day i covers i to i + 1. Hours, weeks and months sit on the same ruler,
 // so the chart can swap one step for another while you zoom.
-import { BY, DAY, HOUR, getJSON, forget, mk } from './core.js?v=34e10657';
+import { BY, DAY, HOUR, getJSON, forget, mk } from './core.js?v=c75cd6a7';
 
 const blank = () => ({ t: [], o: [], h: [], l: [], c: [], v: [] });
 function unpack(z, step) {

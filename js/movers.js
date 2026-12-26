@@ -1,7 +1,7 @@
 // Every market as a bubble in the harbour's water. Above the surface it is up, below it is down;
 // the further from the surface, the bigger the move for that market. Bubbles are bodies: they float, push, can be thrown, and can turn into a map.
-import { $, $$, K, rgb, BY, mk, DAY, GROUPS, clamp, lerp, ease, easeOut, isN, near, wake, sleep, motion, fit, onSize, font, HEAD, glow, pill, mem, mine, star, money, pct, num, day, plural, choice, icon, ICON, esc, sparkOf, sparkSVG, openChart, tone, tween, say, roll, dive, fitText } from './core.js?v=34e10657';
-import { days } from './risk.js?v=34e10657';
+import { $, $$, K, rgb, BY, mk, DAY, GROUPS, clamp, lerp, ease, easeOut, isN, near, wake, sleep, motion, fit, onSize, font, HEAD, glow, pill, mem, mine, star, money, pct, num, day, plural, choice, icon, ICON, esc, sparkOf, sparkSVG, openChart, tone, tween, say, roll, dive, fitText } from './core.js?v=c75cd6a7';
+import { days } from './risk.js?v=c75cd6a7';
 
 export const THEMES = [['big', 'Big coins'], ['chain', 'Newer chains'], ['defi', 'Coin finance'], ['meme', 'Memes'], ['aic', 'AI coins'], ['game', 'Games'], ['chips', 'Chips'], ['ai', 'AI and software', 'AI'], ['cfirm', 'Crypto firms'], ['space', 'Space, defence, energy', 'Space, energy'], ['other', 'Other shares'], ['funds', 'Funds and indices', 'Funds'], ['comm', 'Commodities'], ['money', 'Currencies and rates', 'Money']];
 const S = { mode: 'water', per: 'd', g: 'all', j: null, play: false, B: [], pop: new Set(), hot: null, held: null, bits: [], rip: [], D: null, tilt: 0 };

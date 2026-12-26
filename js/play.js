@@ -1,6 +1,6 @@
 // Playing with a chart: replay, the guessing game, the story, and listening to it.
-import { K, rgb, DAY, BY, mk, clamp, lerp, easeOut, isN, mem, motion, money, pct, num, day, plural, glow } from './core.js?v=34e10657';
-import { series } from './bars.js?v=34e10657';
+import { K, rgb, DAY, BY, mk, clamp, lerp, easeOut, isN, mem, motion, money, pct, num, day, plural, glow } from './core.js?v=c75cd6a7';
+import { series } from './bars.js?v=c75cd6a7';
 
 export class Replay {
   constructor(c, tell) { this.c = c; this.tell = tell || (() => {}); this.on = false; this.speed = 6; c.listen('frame', (dt) => this.tick(dt)); c.listen('market', () => { if (this.on && !this.keep) this.stop(); }); }

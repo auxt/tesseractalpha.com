@@ -1,16 +1,16 @@
 // The chart room: the bar, the tools, the panel at the side, and every way to play with a chart.
-import { $, $$, K, BY, SLUG, mk, DAY, SRC, clamp, isN, esc, icon, ICON, mem, motion, money, change, moved, tone, num, pct, big, day, plural, roll, choice, fit, onSize, wake, say, toast, star, mine, getJSON, font, HEAD, go, lerp, tween, address, sparkSVG, LONGER, since, moment } from './core.js?v=34e10657';
-import { Chart } from './chart.js?v=34e10657';
-import { STEP, renew } from './bars.js?v=34e10657';
-import { follow as listenTo, live, onMended } from './live.js?v=34e10657';
-import { LIST, STUDY, TWELVE } from './studies.js?v=34e10657';
-import { votes, follow, SIG } from './ind.js?v=34e10657';
-import { Pens, TOOLS, COL } from './pens.js?v=34e10657';
-import { Shapes, SHAPES } from './shapes.js?v=34e10657';
-import { Ahead, Levels, Alike, Flag, Drops, Pins } from './layers.js?v=34e10657';
-import { Replay, Guess, Listen, story, luck } from './play.js?v=34e10657';
-import { days, sigma, rough, K50, K90 } from './risk.js?v=34e10657';
-import { openFind } from './find.js?v=34e10657';
+import { $, $$, K, BY, SLUG, mk, DAY, SRC, clamp, isN, esc, icon, ICON, mem, motion, money, change, moved, tone, num, pct, big, day, plural, roll, choice, fit, onSize, wake, say, toast, star, mine, getJSON, font, HEAD, go, lerp, tween, address, sparkSVG, LONGER, since, moment } from './core.js?v=c75cd6a7';
+import { Chart } from './chart.js?v=c75cd6a7';
+import { STEP, renew } from './bars.js?v=c75cd6a7';
+import { follow as listenTo, live, onMended } from './live.js?v=c75cd6a7';
+import { LIST, STUDY, TWELVE } from './studies.js?v=c75cd6a7';
+import { votes, follow, SIG } from './ind.js?v=c75cd6a7';
+import { Pens, TOOLS, COL } from './pens.js?v=c75cd6a7';
+import { Shapes, SHAPES } from './shapes.js?v=c75cd6a7';
+import { Ahead, Levels, Alike, Flag, Drops, Pins } from './layers.js?v=c75cd6a7';
+import { Replay, Guess, Listen, story, luck } from './play.js?v=c75cd6a7';
+import { days, sigma, rough, K50, K90 } from './risk.js?v=c75cd6a7';
+import { openFind } from './find.js?v=c75cd6a7';
 
 const SPANS = [['1d', '1D'], ['1w', '1W'], ['1m', '1M'], ['3m', '3M'], ['ytd', 'YTD'], ['1y', '1Y'], ['5y', '5Y'], ['all', 'All']];
 const KIND = [['candles', 'Candles', 'M7 4v3M7 15v5M5 7h4v8H5zM17 3v4M17 13v5M15 7h4v6h-4z'], ['hollow', 'Hollow candles', 'M7 4v4M7 16v4M5 8h4v8H5zM17 4v3M17 14v4M15 7h4v7h-4zM15 9h4M15 12h4'], ['bars', 'Bars', 'M7 4v16M4 8h3M7 16h3M17 4v14M14 14h3M17 7h3'], ['line', 'Line', 'M3 17l5-6 4 3 8-9'], ['area', 'Area', 'M3 15l5-6 4 3 8-8M3 20h17M3 15v5M20 4v16'], ['base', 'Baseline', 'M3 12h18M4 17l4-9 5 8 6-11'], ['ha', 'Heikin-Ashi, smoothed candles', 'M5 12h4v7H5zM10 9h4v7h-4zM15 5h4v8h-4z']];
@@ -165,7 +165,7 @@ export async function wish(w) {
   if (w.ids.length > 1) await compare(w.ids.slice(1, 4)); if (w.since) { const u = Math.max(0, c.S.u(Date.UTC(w.since, 0, 1))); c.fly(u, c.S.end + (c.S.end - u) * .07); } else if (w.span) c.span(w.span); if (w.shape) shape(w.shape); if (w.act) act(w.act); save(); bar(); tools(); side(); spans();
 }
 // ---- a picture to keep: the browser's own menu saves it
-const MARK = [['ink', 'M16 2.5l11.7 6.7v13.6L16 29.5 4.3 22.8V9.2z'], ['up', 'M16 10l5.2 3v6L16 22l-5.200-3v-6z'], ['soft', 'M16 2.5V10M27.7 9.2L21.2 13M27.7 22.8L21.2 19M16 29.5V22M4.3 22.8L10.8 19M4.3 9.2L10.8 13']];
+const MARK = [['ink', 'M16 2.5l11.7 6.7v13.6L16 29.5 4.3 22.8V9.2z'], ['vio', 'M16 10l5.2 3v6L16 22l-5.200-3v-6z'], ['soft', 'M16 2.5V10M27.7 9.2L21.2 13M27.7 22.8L21.2 19M16 29.5V22M4.3 22.8L10.8 19M4.3 9.2L10.8 13']];
 function picture() {
   const c = C(), W = 1200, H = 675, D = 2, Z = 1.4, w = W - 72, h = H - 160, s = c.portrait(w / Z, h / Z, Z * D), o = document.createElement('canvas'); o.width = W * D; o.height = H * D; const g = o.getContext('2d'); g.scale(D, D); g.fillStyle = K.bg1; g.fillRect(0, 0, W, H); g.drawImage(s, 36, 94, w, h);
   g.fillStyle = K.ink; g.font = font(44, 600, HEAD); g.fillText(c.gs.on ? 'Mystery market' : c.m.n, 48, 78); g.font = font(26, 500); g.fillStyle = moved(c.m) >= 0 ? K.up : K.dn; if (!c.gs.on) g.fillText(`${money(c.m.p, c.m)}   ${change(c.m)}`, 48, 116);
