@@ -1,7 +1,7 @@
 // Things that can lie on a chart: the week ahead, price levels, moments that looked alike, a flag for "what if", headlines, story pins.
-import { K, rgb, DAY, clamp, lerp, ease, easeOut, isN, near, motion, font, pill, glow, money, pct, num, day, plural, since } from './core.js?v=9a548b5b';
-import { atr } from './ind.js?v=9a548b5b';
-import { days, sigma, K50, K90 } from './risk.js?v=9a548b5b';
+import { K, rgb, DAY, clamp, lerp, ease, easeOut, isN, near, motion, font, pill, glow, money, pct, num, day, plural, since } from './core.js?v=efc0d51e';
+import { atr } from './ind.js?v=efc0d51e';
+import { days, sigma, K50, K90 } from './risk.js?v=efc0d51e';
 
 // ---- how far it may go in seven days
 export class Ahead {

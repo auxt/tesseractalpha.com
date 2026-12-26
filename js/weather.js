@@ -1,8 +1,8 @@
 // How rough will it get? Not which way: how far. The week ahead for one market, for everything somebody holds, and for all markets at once.
-import { $, $$, K, rgb, BY, mk, DAY, clamp, lerp, ease, easeOut, isN, near, wake, sleep, motion, fit, onSize, font, HEAD, glow, pill, money, pct, num, day, plural, choice, icon, ICON, esc, openChart, tone, getJSON, mem, say, roll, fitText, before } from './core.js?v=9a548b5b';
-import { days, sigma, rough, mix, K50, K90 } from './risk.js?v=9a548b5b';
-import { series, hours } from './bars.js?v=9a548b5b';
-import { openFind } from './find.js?v=9a548b5b';
+import { $, $$, K, rgb, BY, mk, DAY, clamp, lerp, ease, easeOut, isN, near, wake, sleep, motion, fit, onSize, font, HEAD, glow, pill, money, pct, num, day, plural, choice, icon, ICON, esc, openChart, tone, getJSON, mem, say, roll, fitText, before } from './core.js?v=efc0d51e';
+import { days, sigma, rough, mix, K50, K90 } from './risk.js?v=efc0d51e';
+import { series, hours } from './bars.js?v=efc0d51e';
+import { openFind } from './find.js?v=efc0d51e';
 
 const S = { tab: 'one', id: 'BTC', on: false, D: null, held: mem.get('held') || before('held') || [['BTC', 5000], ['xyz:NVDA', 3000], ['xyz:GOLD', 2000]], B: [], hot: null, grab: null }; let F1, F2, map, mapWH = [0, 0], clock, tank, CK = null;
 const TINT = ['#c792ff', '#3ae3d2', '#ffd257', '#4b8dff', '#ff4f8b', '#9fdc7a', '#ffa06b', '#e9edff'], GC = { coins: '199,146,255', shares: '63,134,255', funds: '255,210,87', commodities: '255,210,87', money: '255,210,87' }, QUICK = ['BTC', 'ETH', 'xyz:SP500', 'xyz:XYZ100', 'xyz:NVDA', 'xyz:GOLD', 'xyz:BRENTOIL', 'xyz:EUR'];

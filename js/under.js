@@ -1,5 +1,5 @@
 // Who is losing money? One hundred lamps hang over dark water, one for every hundredth bitcoin. The tide is the share that is worth less than its owner paid.
-import { $, $$, K, rgb, DAY, clamp, lerp, ease, easeOut, near, wake, sleep, tween, motion, fit, onSize, onSeen, font, HEAD, glow, tip, num, pct, day, choice, getJSON, mem, say, icon, openChart } from './core.js?v=9a548b5b';
+import { $, $$, K, rgb, DAY, clamp, lerp, ease, easeOut, near, wake, sleep, tween, motion, fit, onSize, onSeen, font, HEAD, glow, tip, num, pct, day, choice, getJSON, mem, say, icon, openChart } from './core.js?v=efc0d51e';
 
 const S = { coin: 'BTC', i: 0, play: false, on: false, lv: 45.8, paid: mem.get('paid', {}), hov: null, dot: null, a: 0, b: 0 }, N = 100, U = new Float32Array(180), V = new Float32Array(180); let D, tank, line, after, deep, L = [], mouse = null, mv = [0, 0], cap = ['', 0];
 const usd = (v) => '$' + num(v), when = (d, o) => day(d * DAY, o), part = (v) => pct(100 * v, Math.abs(v) < .1 ? 1 : 0), MOON = { day: undefined, month: 'long' };

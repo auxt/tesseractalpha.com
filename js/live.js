@@ -2,11 +2,11 @@
 // files, and every minute the small ones are asked for again) or "live": 2 (plain files on a plain host: this browser asks the exchange itself).
 // Either way the markets on the charts come straight from Hyperliquid's public feed, so that their last bar moves as people trade.
 // Nothing the visitor types, stars or draws is sent.
-import { mk, BY, DAY, HOUR, isN, loadMarkets, forget, getJSON } from './core.js?v=9a548b5b';
-import { loaded } from './bars.js?v=9a548b5b';
-import { days } from './risk.js?v=9a548b5b';
+import { mk, BY, DAY, HOUR, isN, loadMarkets, forget, getJSON } from './core.js?v=efc0d51e';
+import { loaded } from './bars.js?v=efc0d51e';
+import { days } from './risk.js?v=efc0d51e';
 
-const FEED = 'wss://api.hyperliquid.xyz/ws', ASK = 'https://api.hyperliquid.xyz/info', S = { on: false, was: null, want: new Set(), have: new Set(), got: new Map(), ws: null, tries: 0, last: 0, raw: new Map(), first: new Map(), size: new Map(), turn: 0, D: null };
+const FEED = 'wss://api.hyperliquid.xyz/ws', ASK = 'https://api.hyperliquid.xyz/info', S = { on: false, was: null, want: new Set(), have: new Set(), got: new Map(), ws: null, tries: 0, last: 0, raw: new Map(), first: new Map(), size: new Map(), turn: 0, heard: new Map(), D: null };
 const tell = (k) => dispatchEvent(new CustomEvent('fresh', { detail: k }));
 export const live = () => S.on && S.ws?.readyState === 1 && Date.now() - S.last < 9e4;
 
@@ -27,10 +27,15 @@ export const status = () => S.was;
 const post = async (b) => { const r = await fetch(ASK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }); if (!r.ok) throw new Error('exchange ' + r.status); return r.json(); };
 
 // ---- no updater: every price once a minute from the exchange (the three small places every ten), and how unusual each move is, worked out here
-async function pull(back) {
-  const now = Date.now(); if (document.hidden && S.turn || back === true && now - mk.at < 2e4) return; if (back === true && now - S.last > 36e5) tell('bars'); const all = S.turn++ % 10 === 0; let n = 0;
-  await Promise.all((all ? ['', 'xyz', 'para', 'io', 'mkts'] : ['', 'xyz']).map(async (dex) => { try { const [u, c] = await post(dex ? { type: 'metaAndAssetCtxs', dex } : { type: 'metaAndAssetCtxs' }); u.universe.forEach((x, j) => { const m = BY[x.name], k = c[j]; if (!m || m.e || x.isDelisted || !(+k?.markPx > 0)) return; const a = [+k.markPx, +k.prevDayPx, +k.dayNtlVlm || 0, now]; S.raw.set(m.i, a); renew(m, ...a); n++; }); } catch { /* the next minute tries again */ } }));
-  if (n) { mk.at = now; tell('prices'); }
+const PLACES = ['', 'xyz', 'para', 'io', 'mkts'];
+function pull(back) {
+  const now = Date.now(); if (document.hidden && S.turn || back === true && now - mk.at < 2e4) return; if (back === true && now - S.last > 36e5) tell('bars'); return read(S.turn++ % 10 ? PLACES.slice(0, 2) : PLACES);
+}
+// "as of" is the time of the older of the two big places. One that does not answer (too many questions from the same connection, say) is asked once more soon, then with the next minute
+async function read(places, again) {
+  const now = Date.now(), left = []; let n = 0;
+  await Promise.all(places.map(async (dex) => { try { const [u, c] = await post(dex ? { type: 'metaAndAssetCtxs', dex } : { type: 'metaAndAssetCtxs' }); S.heard.set(dex, now); u.universe.forEach((x, j) => { const m = BY[x.name], k = c[j]; if (!m || m.e || x.isDelisted || !(+k?.markPx > 0)) return; const a = [+k.markPx, +k.prevDayPx, +k.dayNtlVlm || 0, now]; S.raw.set(m.i, a); renew(m, ...a); n++; }); } catch { left.push(dex); } }));
+  if (n) { mk.at = Math.max(mk.at, Math.min(...PLACES.slice(0, 2).map((d) => S.heard.get(d) || 0))); tell('prices'); } if (left.length && !again) setTimeout(read, 1e4 + 1e4 * Math.random(), left, true);
 }
 export function renew(m, p, was, v, now) {
   const today = Math.floor(now / DAY); if (!S.first.has(m.i)) S.first.set(m.i, [m.p, m.w]); m.p = p; m.v = Math.round(v); for (const k of 'drwx') delete m[k];
