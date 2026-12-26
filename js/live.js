@@ -2,9 +2,9 @@
 // files, and every minute the small ones are asked for again) or "live": 2 (plain files on a plain host: this browser asks the exchange itself).
 // Either way the markets on the charts come straight from Hyperliquid's public feed, so that their last bar moves as people trade.
 // Nothing the visitor types, stars or draws is sent.
-import { mk, BY, DAY, HOUR, isN, loadMarkets, forget, getJSON } from './core.js?v=c75cd6a7';
-import { loaded } from './bars.js?v=c75cd6a7';
-import { days } from './risk.js?v=c75cd6a7';
+import { mk, BY, DAY, HOUR, isN, loadMarkets, forget, getJSON } from './core.js?v=21f1d2c1';
+import { loaded } from './bars.js?v=21f1d2c1';
+import { days } from './risk.js?v=21f1d2c1';
 
 const FEED = 'wss://api.hyperliquid.xyz/ws', ASK = 'https://api.hyperliquid.xyz/info', S = { on: false, was: null, want: new Set(), have: new Set(), got: new Map(), ws: null, tries: 0, last: 0, raw: new Map(), first: new Map(), size: new Map(), turn: 0, heard: new Map(), D: null };
 const tell = (k) => dispatchEvent(new CustomEvent('fresh', { detail: k }));

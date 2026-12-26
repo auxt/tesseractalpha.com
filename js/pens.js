@@ -1,5 +1,5 @@
 // Drawing on the chart. Points are kept as a moment and a price, so a drawing stays put at every zoom and step.
-import { K, rgb, clamp, lerp, easeOut, near, isN, mem, num, pct, money, day, font, pill, motion, DAY, before } from './core.js?v=c75cd6a7';
+import { K, rgb, clamp, lerp, easeOut, near, isN, mem, num, pct, money, day, font, pill, motion, DAY, before } from './core.js?v=21f1d2c1';
 
 export const TOOLS = [
   ['line', 'Line', 'M5 19L19 5M4 20h.01M20 4h.01'], ['ray', 'Ray, a line that goes on', 'M4 18L20 6M4 18h.01M12 12h.01'], ['level', 'Price level', 'M3 12h18M7 9v6'], ['channel', 'Channel', 'M4 15L18 5M6 20L20 10'], ['box', 'Box', 'M5 7h14v10H5z'],

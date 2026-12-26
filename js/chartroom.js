@@ -1,16 +1,16 @@
 // The chart room: the bar, the tools, the panel at the side, and every way to play with a chart.
-import { $, $$, K, BY, SLUG, mk, DAY, SRC, clamp, isN, esc, icon, ICON, mem, motion, money, change, moved, tone, num, pct, big, day, plural, roll, choice, fit, onSize, wake, say, toast, star, mine, getJSON, font, HEAD, go, lerp, tween, address, sparkSVG, LONGER, since, moment } from './core.js?v=c75cd6a7';
-import { Chart } from './chart.js?v=c75cd6a7';
-import { STEP, renew } from './bars.js?v=c75cd6a7';
-import { follow as listenTo, live, onMended } from './live.js?v=c75cd6a7';
-import { LIST, STUDY, TWELVE } from './studies.js?v=c75cd6a7';
-import { votes, follow, SIG } from './ind.js?v=c75cd6a7';
-import { Pens, TOOLS, COL } from './pens.js?v=c75cd6a7';
-import { Shapes, SHAPES } from './shapes.js?v=c75cd6a7';
-import { Ahead, Levels, Alike, Flag, Drops, Pins } from './layers.js?v=c75cd6a7';
-import { Replay, Guess, Listen, story, luck } from './play.js?v=c75cd6a7';
-import { days, sigma, rough, K50, K90 } from './risk.js?v=c75cd6a7';
-import { openFind } from './find.js?v=c75cd6a7';
+import { $, $$, K, BY, SLUG, mk, DAY, SRC, clamp, isN, esc, icon, ICON, mem, motion, money, change, moved, tone, num, pct, big, day, plural, roll, choice, fit, onSize, wake, say, toast, star, mine, getJSON, font, HEAD, go, lerp, tween, address, sparkSVG, LONGER, since, moment } from './core.js?v=21f1d2c1';
+import { Chart } from './chart.js?v=21f1d2c1';
+import { STEP, renew } from './bars.js?v=21f1d2c1';
+import { follow as listenTo, live, onMended } from './live.js?v=21f1d2c1';
+import { LIST, STUDY, TWELVE } from './studies.js?v=21f1d2c1';
+import { votes, follow, SIG } from './ind.js?v=21f1d2c1';
+import { Pens, TOOLS, COL } from './pens.js?v=21f1d2c1';
+import { Shapes, SHAPES } from './shapes.js?v=21f1d2c1';
+import { Ahead, Levels, Alike, Flag, Drops, Pins } from './layers.js?v=21f1d2c1';
+import { Replay, Guess, Listen, story, luck } from './play.js?v=21f1d2c1';
+import { days, sigma, rough, K50, K90 } from './risk.js?v=21f1d2c1';
+import { openFind } from './find.js?v=21f1d2c1';
 
 const SPANS = [['1d', '1D'], ['1w', '1W'], ['1m', '1M'], ['3m', '3M'], ['ytd', 'YTD'], ['1y', '1Y'], ['5y', '5Y'], ['all', 'All']];
 const KIND = [['candles', 'Candles', 'M7 4v3M7 15v5M5 7h4v8H5zM17 3v4M17 13v5M15 7h4v6h-4z'], ['hollow', 'Hollow candles', 'M7 4v4M7 16v4M5 8h4v8H5zM17 4v3M17 14v4M15 7h4v7h-4zM15 9h4M15 12h4'], ['bars', 'Bars', 'M7 4v16M4 8h3M7 16h3M17 4v14M14 14h3M17 7h3'], ['line', 'Line', 'M3 17l5-6 4 3 8-9'], ['area', 'Area', 'M3 15l5-6 4 3 8-8M3 20h17M3 15v5M20 4v16'], ['base', 'Baseline', 'M3 12h18M4 17l4-9 5 8 6-11'], ['ha', 'Heikin-Ashi, smoothed candles', 'M5 12h4v7H5zM10 9h4v7h-4zM15 5h4v8h-4z']];

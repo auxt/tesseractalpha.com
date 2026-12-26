@@ -1,15 +1,15 @@
 // The door to every room.
-import { $, $$, loadMarkets, mk, SLUG, motion, mem, icon, wake, go, decode, BY, moment } from './core.js?v=c75cd6a7';
-import { initFind, openFind } from './find.js?v=c75cd6a7';
-import * as charts from './chartroom.js?v=c75cd6a7';
-import * as live from './live.js?v=c75cd6a7';
+import { $, $$, loadMarkets, mk, SLUG, motion, mem, icon, wake, go, decode, BY, moment } from './core.js?v=21f1d2c1';
+import { initFind, openFind } from './find.js?v=21f1d2c1';
+import * as charts from './chartroom.js?v=21f1d2c1';
+import * as live from './live.js?v=21f1d2c1';
 
 const ROOMS = [
   ['charts', 'Charts', 'M3 17l5-6 4 3 8-9M15 5h5v5'], ['movers', 'Movers', 'M10.500 16.500a3.500 3.500 0 1 1-7 0 3.500 3.500 0 0 1 7 0zM21 11.500a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM10.500 5.500a2 2 0 1 1-4 0 2 2 0 0 1 4 0z'],
   ['world', 'World', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'], ['news', 'News', 'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z'],
   ['weather', 'Weather', 'M2 9c3-4 5-4 7 0s4 4 7 0 4-4 6-1M2 16c3-4 5-4 7 0s4 4 7 0 4-4 6-1'], ['underwater', 'Underwater', 'M2 9h20M12 9v11M8 16l4 4 4-4'],
 ];
-const LATE = { home: () => import('./home.js?v=c75cd6a7'), movers: () => import('./movers.js?v=c75cd6a7'), world: () => import('./world.js?v=c75cd6a7'), news: () => import('./news.js?v=c75cd6a7'), weather: () => import('./weather.js?v=c75cd6a7'), underwater: () => import('./under.js?v=c75cd6a7') };
+const LATE = { home: () => import('./home.js?v=21f1d2c1'), movers: () => import('./movers.js?v=21f1d2c1'), world: () => import('./world.js?v=21f1d2c1'), news: () => import('./news.js?v=21f1d2c1'), weather: () => import('./weather.js?v=21f1d2c1'), underwater: () => import('./under.js?v=21f1d2c1') };
 const open = {}, old = {}; let at = null;
 
 $('#rooms').innerHTML = ROOMS.map(([k, n, d]) => `<a href="#${k}" data-k="${k}">${icon(d, 20)}${n}</a>`).join('') + '<i id="glide" aria-hidden="true"></i>';

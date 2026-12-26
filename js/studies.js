@@ -1,7 +1,7 @@
 // The indicators: what each one is in plain words, how it is worked out, what it says now, and what became of its textbook signals.
-import { K, rgb, isN, num, pct, money, big, plain, DAY } from './core.js?v=c75cd6a7';
-import { sma, ema, rsi, macd, atr, dmi, stoch, bollinger, donchian, supertrend, obv, ichimoku, psar, cci, willr, mfi, keltner, roc, profile, floorPivots } from './ind.js?v=c75cd6a7';
-import { weekOf, monthOf, yearOf } from './bars.js?v=c75cd6a7';
+import { K, rgb, isN, num, pct, money, big, plain, DAY } from './core.js?v=21f1d2c1';
+import { sma, ema, rsi, macd, atr, dmi, stoch, bollinger, donchian, supertrend, obv, ichimoku, psar, cci, willr, mfi, keltner, roc, profile, floorPivots } from './ind.js?v=21f1d2c1';
+import { weekOf, monthOf, yearOf } from './bars.js?v=21f1d2c1';
 
 const f0 = (v) => num(v, 0), f1 = (v) => num(v, 1), W = { h: 'hour', h4: '4-hour', d: 'day', w: 'week', mo: 'month', y: 'year' };
 const len = (n, lo, hi) => ['n', n, lo, hi, 'Length'];

@@ -1,5 +1,5 @@
 // The world's shapes and the two ways to look at them: a globe and a flat map with true areas (Equal Earth).
-import { getJSON, clamp } from './core.js?v=c75cd6a7';
+import { getJSON, clamp } from './core.js?v=21f1d2c1';
 export const RAD = Math.PI / 180, L0 = 11 * RAD;
 const A1 = 1.340264, A2 = -.081106, A3 = .000893, A4 = .003796, Q = Math.sqrt(3) / 2;
 export function flat(lon, lat) { let l = lon - L0; if (l < -Math.PI) l += 2 * Math.PI; if (l > Math.PI) l -= 2 * Math.PI; const t = Math.asin(Q * Math.sin(lat)), t2 = t * t, t6 = t2 * t2 * t2; return [2 * Math.sqrt(3) * l * Math.cos(t) / (3 * (9 * A4 * t6 * t2 + 7 * A3 * t6 + 3 * A2 * t2 + A1)), t * (A4 * t6 * t2 + A3 * t6 + A2 * t2 + A1)]; }

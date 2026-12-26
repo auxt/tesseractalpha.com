@@ -1,6 +1,6 @@
 // Did it matter? Every headline is a drop. It falls into the water at its own minute, and the ripple is what the price did in the hour after.
-import { $, $$, K, rgb, BY, mk, DAY, clamp, lerp, ease, easeOut, near, wake, sleep, motion, fit, onSize, font, HEAD, glow, money, pct, num, day, hhmm, plural, choice, icon, ICON, esc, openChart, tone, getJSON, mem, say, go, since, lastDay } from './core.js?v=c75cd6a7';
-import { luck } from './play.js?v=c75cd6a7';
+import { $, $$, K, rgb, BY, mk, DAY, clamp, lerp, ease, easeOut, near, wake, sleep, motion, fit, onSize, font, HEAD, glow, money, pct, num, day, hhmm, plural, choice, icon, ICON, esc, openChart, tone, getJSON, mem, say, go, since, lastDay } from './core.js?v=21f1d2c1';
+import { luck } from './play.js?v=21f1d2c1';
 
 const S = { tab: 'was', per: 'day', only: false, m: '', on: false, sel: null, hot: null, drops: [], v: 0, q: null }; let N = [], CAL = [], cv, W = 0, H = 0;
 export async function init() {
